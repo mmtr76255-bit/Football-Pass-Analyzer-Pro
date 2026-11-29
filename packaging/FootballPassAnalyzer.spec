@@ -1,3 +1,4 @@
+
 # PyInstaller spec; run from repository root on Windows x64.
 from PyInstaller.utils.hooks import collect_all
 from pathlib import Path
@@ -13,12 +14,47 @@ if logo.exists():
 
 binaries = []
 hiddenimports = [
-    'cv2', 'numpy', 'openpyxl', 'reportlab', 'arabic_reshaper',
-    'bidi', 'bidi.algorithm', 'ultralytics', 'ultralytics.nn',
-    'ultralytics.models', 'ultralytics.trackers', 'torch',
-    'torchvision', 'PIL', 'yaml', 'requests', 'tqdm', 'scipy',
+    'cv2',
+    'numpy',
+    'openpyxl',
+    'reportlab',
+    'arabic_reshaper',
+    'bidi',
+    'bidi.algorithm',
+    'ultralytics',
+    'ultralytics.nn',
+    'ultralytics.models',
+    'ultralytics.trackers',
+    'torch',
+    'torchvision',
+    'PIL',
+    'yaml',
+    'requests',
+    'tqdm',
+    'scipy',
+    'backports',
+    'backports.tarfile',
 ]
-for package in ['ultralytics', 'torch', 'torchvision', 'cv2', 'numpy', 'openpyxl', 'reportlab', 'arabic_reshaper', 'bidi', 'PIL', 'yaml', 'requests', 'tqdm', 'scipy']:
+
+packages = [
+    'ultralytics',
+    'torch',
+    'torchvision',
+    'cv2',
+    'numpy',
+    'openpyxl',
+    'reportlab',
+    'arabic_reshaper',
+    'bidi',
+    'PIL',
+    'yaml',
+    'requests',
+    'tqdm',
+    'scipy',
+    'backports.tarfile',
+]
+
+for package in packages:
     try:
         d, b, h = collect_all(package)
         datas += d
@@ -27,20 +63,50 @@ for package in ['ultralytics', 'torch', 'torchvision', 'cv2', 'numpy', 'openpyxl
     except Exception as exc:
         print(f'WARNING: collect_all({package}) skipped: {exc}')
 
-# Keep bundled model beside the executable in the onedir distribution.
 a = Analysis(
-    [str(app)], pathex=[str(root)], binaries=binaries, datas=datas,
-    hiddenimports=hiddenimports, hookspath=[], hooksconfig={}, runtime_hooks=[],
-    excludes=['PyQt5', 'PyQt6', 'PySide2', 'PySide6', 'matplotlib', 'jupyter', 'notebook'],
-    noarchive=False, optimize=1,
+    [str(app)],
+    pathex=[str(root)],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[
+        'PyQt5',
+        'PyQt6',
+        'PySide2',
+        'PySide6',
+        'matplotlib',
+        'jupyter',
+        'notebook',
+    ],
+    noarchive=False,
+    optimize=1,
 )
+
 pyz = PYZ(a.pure)
+
 exe = EXE(
-    pyz, a.scripts, [], exclude_binaries=True, name='FootballPassAnalyzerPro',
-    debug=False, bootloader_ignore_signals=False, strip=False, upx=False,
-    console=False, disable_windowed_traceback=False,
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name='FootballPassAnalyzerPro',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=False,
+    console=False,
+    disable_windowed_traceback=False,
 )
+
 coll = COLLECT(
-    exe, a.binaries, a.datas, strip=False, upx=False,
-    upx_exclude=[], name='FootballPassAnalyzerPro',
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=False,
+    upx_exclude=[],
+    name='FootballPassAnalyzerPro',
 )
