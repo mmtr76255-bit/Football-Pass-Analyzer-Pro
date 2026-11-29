@@ -10,7 +10,7 @@ AppVersion={#AppVersion}
 AppPublisher={#AppPublisher}
 DefaultDirName={autopf}\Football Pass Analyzer Pro
 DefaultGroupName={#AppName}
-OutputDir=dist\installer
+OutputDir=..\dist\installer
 OutputBaseFilename=FootballPassAnalyzerPro_Setup_x64_v26.9
 Compression=lzma2/ultra64
 SolidCompression=yes
@@ -21,7 +21,7 @@ PrivilegesRequired=lowest
 UninstallDisplayIcon={app}\{#AppExeName}
 
 [Files]
-Source: "dist\FootballPassAnalyzerPro\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\FootballPassAnalyzerPro\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"
