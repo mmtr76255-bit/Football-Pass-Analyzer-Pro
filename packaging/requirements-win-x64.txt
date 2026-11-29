@@ -1,0 +1,9 @@
+# Pinned, CPU-only runtime dependencies for Windows x64 offline bundle
+pyinstaller==6.16.0
+ultralytics==8.3.203
+opencv-python-headless==4.11.0.86
+numpy==2.2.6
+openpyxl==3.1.5
+reportlab==4.4.4
+arabic-reshaper==3.0.0
+python-bidi==0.6.6
