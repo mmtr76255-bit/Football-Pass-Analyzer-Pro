@@ -1,0 +1,47 @@
+
+name: Build Windows Offline Packages
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Football_Pass_Analyzer_Pro_v26_9.py'
+      - 'yolov8n.pt'
+      - 'Coach_Evolution_Logo.png'
+      - 'packaging/**'
+      - '.github/workflows/windows-build.yml'
+
+jobs:
+  build-x64:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: packaging/requirements-win-x64.txt
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build Windows packages
+        shell: pwsh
+        run: ./packaging/scripts/build_x64.ps1
+
+      - name: Upload installer and portable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: FootballPassAnalyzerPro-Windows-x64-Offline-v26.9
+          path: |
+            dist/FootballPassAnalyzerPro_Portable_x64_v26.9.zip
+            dist/installer/FootballPassAnalyzerPro_Setup_x64_v26.9.exe
+          if-no-files-found: error
+          retention-days: 30
